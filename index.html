@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greet Function</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+        }
+        .output {
+            background-color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            border-left: 4px solid #007bff;
+        }
+        input {
+            padding: 8px;
+            font-size: 14px;
+            width: 200px;
+        }
+        button {
+            padding: 8px 15px;
+            font-size: 14px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>Greet Function Demo</h1>
+    
+    <div>
+        <label for="name">名前を入力してください:</label>
+        <input type="text" id="name" placeholder="例: Taro" />
+        <button onclick="handleGreet()">Greet</button>
+    </div>
+    
+    <div class="output" id="output"></div>
+
+    <script>
+        function greet(name) {
+            return `Hello, ${name}!`;
+        }
+
+        function handleGreet() {
+            const nameInput = document.getElementById('name');
+            const name = nameInput.value.trim();
+            
+            if (name === '') {
+                alert('名前を入力してください');
+                return;
+            }
+            
+            const result = greet(name);
+            document.getElementById('output').innerHTML += '<p>' + result + '</p>';
+        }
+
+        // ページ読み込み時にテスト実行
+        window.addEventListener('load', function() {
+            const output = document.getElementById('output');
+            output.innerHTML = '<strong>テスト結果:</strong><p>' + greet('World') + '</p>';
+            output.innerHTML += '<p>' + greet('Alice') + '</p>';
+            output.innerHTML += '<p>' + greet('Bob') + '</p>';
+        });
+    </script>
+</body>
+</html>
